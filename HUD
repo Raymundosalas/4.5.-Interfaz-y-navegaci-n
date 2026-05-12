@@ -1,0 +1,29 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class HUDManager : MonoBehaviour
+{
+    public Text scoreText;
+    public Text levelText;
+
+    private int score = 0;
+
+    void Start()
+    {
+        levelText.text = "Nivel 1";
+        UpdateScore();
+    }
+
+    // Aumentar puntaje
+    public void AddScore(int points)
+    {
+        score += points;
+        UpdateScore();
+    }
+
+    // Actualizar texto
+    void UpdateScore()
+    {
+        scoreText.text = "Puntos: " + score;
+    }
+}

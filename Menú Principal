@@ -1,0 +1,24 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class MainMenu : MonoBehaviour
+{
+    // Iniciar juego
+    public void PlayGame()
+    {
+        SceneManager.LoadScene("Nivel1");
+    }
+
+    // Abrir menú de opciones
+    public void OpenOptions()
+    {
+        SceneManager.LoadScene("Opciones");
+    }
+
+    // Salir del juego
+    public void QuitGame()
+    {
+        Debug.Log("Salir del juego");
+        Application.Quit();
+    }
+}

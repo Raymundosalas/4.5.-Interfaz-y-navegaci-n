@@ -1,0 +1,35 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class WinMenu : MonoBehaviour
+{
+    public GameObject winPanel;
+
+    void Start()
+    {
+        winPanel.SetActive(false);
+    }
+
+    // Mostrar pantalla de victoria
+    public void ShowWin()
+    {
+        winPanel.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    // Siguiente nivel
+    public void NextLevel()
+    {
+        Time.timeScale = 1f;
+
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentScene + 1);
+    }
+
+    // Volver al menú
+    public void MainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MenuPrincipal");
+    }
+}
